@@ -1,0 +1,17 @@
+{
+  "package_id": "com.example.vernac",
+  "name": "Vernac",
+  "version": "0.2.0",
+  "edition": "202601",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "g2-microphone",
+      "desc": "Capture speech only during user-started translation, learning and discovery sessions."
+    }
+  ],
+  "supported_languages": [
+    "en"
+  ]
+}
