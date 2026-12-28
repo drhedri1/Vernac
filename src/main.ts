@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import './style.css';
 import {initial,localDate,priorDay,review,daily,prompt,expected,demoAttempt,stats,upsert,seeds,type State,type Bucket,type Phrase} from './domain.ts';
 import {HttpSpeechService,type AudioRequest} from './services.ts';
@@ -7,7 +8,7 @@ const demo=new URLSearchParams(location.search).has('demo');
 let state:State=initial(), host:Awaited<ReturnType<typeof connectEven>>|undefined;
 let page='home',index=0,selection=0,revealed=false,notice='',capture=false, busy=false, checked=[false,false,false], direction:'en-es'|'es-en'='en-es', result='', input='';
 let token='',processing:AbortController|undefined;
-const speech=new HttpSpeechService(location.origin,()=>token);
+const speech=new HttpSpeechService(import.meta.env.VITE_VERNAC_API_ORIGIN || location.origin,()=>token);
 const date=()=>localDate();
 const phrase=(id:string)=>state.phrases.find(p=>p.id===id)!;
 const load=(raw:string|null|undefined)=>{if(raw){try{const s=JSON.parse(raw);if(s.version===1&&Array.isArray(s.phrases)&&Array.isArray(s.days)&&seeds.every(p=>s.phrases.some((q:Phrase)=>q.id===p.id)))state=s}catch{notice='Saved data could not be loaded.'}}};

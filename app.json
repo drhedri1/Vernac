@@ -1,7 +1,7 @@
 {
-  "package_id": "com.example.vernac",
+  "package_id": "com.drhedri1.vernac",
   "name": "Vernac",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "edition": "202601",
   "min_sdk_version": "0.0.16",
   "entrypoint": "index.html",
@@ -9,6 +9,13 @@
     {
       "name": "g2-microphone",
       "desc": "Capture speech only during user-started translation, learning and discovery sessions."
+    },
+    {
+      "name": "network",
+      "desc": "Connects to Vernac’s secure backend for user-requested translation, practice and phrase discovery.",
+      "whitelist": [
+        "https://vernac-itb9.onrender.com"
+      ]
     }
   ],
   "supported_languages": [

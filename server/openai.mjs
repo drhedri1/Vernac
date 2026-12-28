@@ -13,7 +13,7 @@ export const schemas={
  discover:object({phrases:{type:'array',items:candidate}}),
  practice:object({complete:{type:'boolean'},accuracy:{type:'integer'},heard_answer:{type:'boolean'}})
 };
-export function openAI({key,model='gpt-5-mini',transcribeModel='gpt-transcribe',fetcher=fetch}){
+export function openAI({key,model='gpt-6-luna',transcribeModel='gpt-transcribe',fetcher=fetch}){
  async function call(path,body,signal,json=false){
   if(!key)throw new ApiError(503,'OpenAI is not configured.');
   let response;
