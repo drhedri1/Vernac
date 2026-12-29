@@ -1,7 +1,7 @@
 {
   "package_id": "com.drhedri1.vernac",
   "name": "Vernac",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "edition": "202601",
   "min_sdk_version": "0.0.16",
   "entrypoint": "index.html",

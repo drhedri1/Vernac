@@ -25,7 +25,7 @@ export class HttpSpeechService implements SpeechService {
  async process(audio:Uint8Array,request:AudioRequest,signal:AbortSignal){
   let bytes='';for(let i=0;i<audio.length;i+=8192)bytes+=String.fromCharCode(...audio.subarray(i,i+8192));
   const response=await fetch(new URL('/v1/audio',this.origin),{method:'POST',credentials:'omit',headers:{Authorization:'Bearer '+this.token(),'Content-Type':'application/json'},body:JSON.stringify({audio:btoa(bytes),request}),signal});
-  if(!response.ok){const errors:Record<number,string>={401:'Enter the development access token.',422:'No usable speech or invalid input. Try again.',429:'Usage limit reached. Try later.',503:'OpenAI unavailable. Try again.'};throw Error(errors[response.status]??'Speech service unavailable.')}
+  if(!response.ok){const errors:Record<number,string>={401:'Cloud access unavailable. Check your private test build or connection.',422:'No usable speech or invalid input. Try again.',429:'Usage limit reached. Try later.',503:'OpenAI unavailable. Try again.'};throw Error(errors[response.status]??'Speech service unavailable.')}
   return validateResult(await response.json(),request.purpose);
  }
 }
